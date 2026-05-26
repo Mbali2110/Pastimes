@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Pasttimes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #0a0a0a;
+            --color-accent: #0a0a0a;
+            --color-muted: #666666;
+            --color-light: #f5f5f5;
+            --color-border: #e0e0e0;
+            --color-error: #dc2626;
+            --color-success: #16a34a;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Sticky Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--color-accent);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 48px;
+            height: 48px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .brand h1 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .tagline {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        /* Main Container */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            padding-top: 80px;
+        }
+
+        /* Left Side - Visual */
+        .auth-visual {
+            flex: 1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .visual-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 400px;
+        }
+
+        .visual-icon {
+            width: 80px;
+            height: 80px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .visual-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .visual-text {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .visual-features {
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Right Side - Form */
+        .auth-form-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            width: 100%;
+        }
+
+        .form-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .form-subtitle {
+            color: var(--color-muted);
+            font-size: 1rem;
+        }
+
+        .form-toggle {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            padding: 1rem 0;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--color-muted);
+            position: relative;
+            transition: color 0.3s ease;
+            font-family: var(--font-primary);
+        }
+
+        .toggle-btn.active {
+            color: var(--color-text);
+        }
+
+        .toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--color-accent);
+        }
+
+        .toggle-btn:hover {
+            color: var(--color-text);
+        }
+
+        /* Form Styles */
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--color-border);
+            font-size: 1rem;
+            font-family: var(--font-primary);
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .form-input.error {
+            border-color: var(--color-error);
+        }
+
+        .input-hint {
+            font-size: 0.8rem;
+            color: var(--color-muted);
+            margin-top: 0.25rem;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-muted);
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-toggle:hover {
+            color: var(--color-text);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-input {
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            margin-top: 2px;
+            accent-color: var(--color-accent);
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: var(--color-muted);
+            line-height: 1.4;
+        }
+
+        .checkbox-label a {
+            color: var(--color-text);
+            text-decoration: underline;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-primary);
+            letter-spacing: 0.02em;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--color-muted);
+        }
+
+        .form-footer a {
+            color: var(--color-text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: var(--color-error);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: var(--color-error);
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            color: var(--color-success);
+        }
+
+        .footer {
+            background: var(--color-accent);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 968px) {
+            .auth-visual { display: none; }
+            .auth-form-section {
+                max-width: 100%;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-row { grid-template-columns: 1fr; }
+            .form-toggle { gap: 1rem; }
+            .toggle-btn { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <div class="brand">
+                    <h1>Pasttimes</h1>
+                    <span class="tagline">Turning Old to Gold</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="pasttimes_landing.html" class="nav-link">← Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-visual">
+            <div class="visual-content">
+                <div class="visual-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <h2 class="visual-title">Welcome Back</h2>
+                <p class="visual-text">Join our community of conscious fashion enthusiasts. Buy, sell, and discover pre-loved pieces with confidence.</p>
+                <div class="visual-features">
+                    <div class="feature-item"><div class="feature-dot"></div><span>Secure escrow-style payments</span></div>
+                    <div class="feature-item"><div class="feature-dot"></div><span>Verified sellers only</span></div>
+                    <div class="feature-item"><div class="feature-dot"></div><span>Quality guaranteed</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-form-section">
+            <div class="form-container">
+                <div class="form-toggle">
+                    <button class="toggle-btn active" onclick="switchForm('login')" id="loginToggle">Sign In</button>
+                    <button class="toggle-btn" onclick="switchForm('register')" id="registerToggle">Create Account</button>
+                </div>
+
+                <div class="alert alert-error" id="errorAlert"></div>
+                <div class="alert alert-success" id="successAlert"></div>
+
+                <form class="form active" id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-header">
+                        <h2 class="form-title">Sign in to your account</h2>
+                        <p class="form-subtitle">Enter your credentials to access your account</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginUsername">Username or Email</label>
+                        <input type="text" class="form-input" id="loginUsername" required placeholder="Enter your username or email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-input" id="loginPassword" required placeholder="Enter your password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" class="checkbox-input" id="rememberMe">
+                        <label class="checkbox-label" for="rememberMe">Remember me on this device</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Sign In</button>
+
+                    <div class="form-footer">
+                        <p>Forgot your password? <a href="#reset">Reset it here</a></p>
+                    </div>
+                </form>
+
+                <form class="form" id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-header">
+                        <h2 class="form-title">Create your account</h2>
+                        <p class="form-subtitle">Join Pasttimes to start buying and selling pre-loved fashion</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">First Name</label>
+                            <input type="text" class="form-input" id="firstName" required placeholder="First name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Last Name</label>
+                            <input type="text" class="form-input" id="lastName" required placeholder="Last name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="regEmail">Email Address</label>
+                        <input type="email" class="form-input" id="regEmail" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="regUsername">Username</label>
+                        <input type="text" class="form-input" id="regUsername" required placeholder="Choose a unique username">
+                        <p class="input-hint">This will be visible to other users</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="regPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-input" id="regPassword" required placeholder="Create password" oninput="validatePassword()">
+                            <button type="button" class="password-toggle" onclick="togglePassword('regPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="input-hint">Must be exactly 8 characters with letters and numbers</p>
+                        <div class="error-message" id="passwordError">Password must be exactly 8 characters</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-input" id="confirmPassword" required placeholder="Confirm password" oninput="validateConfirmPassword()">
+                            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" class="checkbox-input" id="agreeTerms" required>
+                        <label class="checkbox-label" for="agreeTerms">I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a></label>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="registerBtn">Create Account</button>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" onclick="switchForm('login')">Sign in</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <p>&copy; 2026 Pasttimes. All rights reserved.</p>
+            <a href="pasttimes_admin.html" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease;">Administrator Access</a>
+        </div>
+    </footer>
+
+    <script>
+        function switchForm(formType) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginToggle = document.getElementById('loginToggle');
+            const registerToggle = document.getElementById('registerToggle');
+
+            if (formType === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                loginToggle.classList.add('active');
+                registerToggle.classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                loginToggle.classList.remove('active');
+                registerToggle.classList.add('active');
+            }
+            hideAlerts();
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function validatePassword() {
+            const password = document.getElementById('regPassword');
+            const error = document.getElementById('passwordError');
+            
+            if (password.value.length !== 8 && password.value.length > 0) {
+                password.classList.add('error');
+                error.classList.add('show');
+                return false;
+            } else {
+                password.classList.remove('error');
+                error.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validateConfirmPassword() {
+            const password = document.getElementById('regPassword');
+            const confirm = document.getElementById('confirmPassword');
+            const error = document.getElementById('confirmPasswordError');
+
+            if (confirm.value !== password.value && confirm.value.length > 0) {
+                confirm.classList.add('error');
+                error.classList.add('show');
+                return false;
+            } else {
+                confirm.classList.remove('error');
+                error.classList.remove('show');
+                return true;
+            }
+        }
+
+        function showAlert(type, message) {
+            const errorAlert = document.getElementById('errorAlert');
+            const successAlert = document.getElementById('successAlert');
+            
+            hideAlerts();
+            
+            if (type === 'error') {
+                errorAlert.textContent = message;
+                errorAlert.classList.add('show');
+            } else {
+                successAlert.textContent = message;
+                successAlert.classList.add('show');
+            }
+        }
+
+        function hideAlerts() {
+            document.getElementById('errorAlert').classList.remove('show');
+            document.getElementById('successAlert').classList.remove('show');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (username && password) {
+                showAlert('success', 'Login successful! Redirecting...');
+                setTimeout(() => {
+                    console.log('User logged in:', username);
+                }, 1500);
+            } else {
+                showAlert('error', 'Please fill in all fields');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('regEmail').value;
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+
+            if (!firstName || !lastName || !email || !username) {
+                showAlert('error', 'Please fill in all fields');
+                return;
+            }
+
+            if (password.length !== 8) {
+                showAlert('error', 'Password must be exactly 8 characters');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAlert('error', 'Passwords do not match');
+                return;
+            }
+
+            if (!agreeTerms) {
+                showAlert('error', 'Please agree to the Terms of Service');
+                return;
+            }
+
+            showAlert('success', 'Registration successful! Please wait for administrator approval.');
+            console.log('New registration:', { firstName, lastName, email, username, status: 'pending' });
+        }
+    </script>
+</body>
+</html>

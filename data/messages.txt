@@ -1,0 +1,8 @@
+1|Raymond Ncube|Admin|Stock update|increase stock number|2026-05-03 23:22:04|Unread
+2|Jabulani Ndlovu|Raymond Ncube|Inquiry: Nike Air Force 1|Hi Raymond, do you have more stock arriving for the Nike Air Force 1 sneakers soon?|2026-05-04 15:04:24|Unread
+3|Ryan Smith|Sandra Dlamini|Question about YSL Heels|Hi Sandra, are these heels still available in size 6?|2026-05-04 15:10:27|Unread
+4|Sandra Dlamini|Ryan Smith|Re: Question about YSL Heels|Yes they are! They are in perfect condition.|2026-05-04 15:10:37|Read
+5|Owen White|Joseph Moyo|Timberland Boots|Are these original Timbs?|2026-05-04 15:11:10|Unread
+6|Jabulani Ndlovu|Joseph Moyo|Sizing for Chelsea Boots|Hey Joseph, do these boots run large or are they true to size?|2026-05-04 15:14:07|Unread
+7|Joseph Moyo|Jabulani Ndlovu|Re: Sizing for Chelsea Boots|They are true to size! Very comfortable for daily wear.|2026-05-04 15:14:29|Read
+8|Owen White|Sandra Dlamini|Trousers Material|Hi Sandra, are these trousers high-waisted?|2026-05-04 15:14:54|Unread

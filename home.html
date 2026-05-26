@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasttimes - Turning Old to Gold</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #0a0a0a;
+            --color-accent: #0a0a0a;
+            --color-muted: #666666;
+            --color-light: #f5f5f5;
+            --color-border: #e0e0e0;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--color-accent);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 48px;
+            height: 48px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .brand h1 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .tagline {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            background: white;
+            color: var(--color-accent);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, #fafafa 0%, #ffffff 50%, #f5f5f5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .categories-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--color-text);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-circle {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--color-text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .category-item:hover .category-circle {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        .category-item:hover .category-circle svg {
+            stroke: white;
+        }
+
+        .category-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 4rem 2rem 6rem;
+            background: var(--color-light);
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .item-image {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .item-image::before {
+            opacity: 1;
+        }
+
+        .item-label {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .item-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Placeholder backgrounds for visual variety */
+        .placeholder-1 { background: linear-gradient(135deg, #d4d4d4 0%, #a3a3a3 100%); }
+        .placeholder-2 { background: linear-gradient(135deg, #e5e5e5 0%, #c4c4c4 100%); }
+        .placeholder-3 { background: linear-gradient(135deg, #737373 0%, #525252 100%); }
+        .placeholder-4 { background: linear-gradient(135deg, #a3a3a3 0%, #737373 100%); }
+        .placeholder-5 { background: linear-gradient(135deg, #c4c4c4 0%, #a3a3a3 100%); }
+        .placeholder-6 { background: linear-gradient(135deg, #f0f0f0 0%, #d4d4d4 100%); }
+
+        .item-info {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .item-condition {
+            font-size: 0.85rem;
+            color: var(--color-muted);
+            border: 1px solid var(--color-border);
+            padding: 0.25rem 0.75rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-accent);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .nav-link {
+                display: none;
+            }
+
+            .categories-grid {
+                gap: 2rem;
+            }
+
+            .category-circle {
+                width: 80px;
+                height: 80px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <!-- Logo image can be placed here -->
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <div class="brand">
+                    <h1>Pasttimes</h1>
+                    <span class="tagline">Turning Old to Gold</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#categories" class="nav-link">Shop</a>
+                <a href="#sell" class="nav-link">Sell</a>
+                <a href="#about" class="nav-link">About</a>
+                <button class="btn-login" onclick="showLogin()">Sign In</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Curated Pre-Loved Fashion</h2>
+            <p class="hero-subtitle">Discover timeless pieces with character. Every item tells a story, waiting for its next chapter.</p>
+            <button class="btn-primary" onclick="scrollToShop()">Explore Collection</button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <h3 class="section-title fade-in">Shop by Category</h3>
+        <div class="categories-grid">
+            <a href="#tops" class="category-item fade-in" onclick="selectCategory('tops')">
+                <div class="category-circle">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 4h12l2 4-3 2v10H7V10L4 8l2-4z"/>
+                    </svg>
+                </div>
+                <span class="category-name">Tops</span>
+            </a>
+            <a href="#bottoms" class="category-item fade-in" onclick="selectCategory('bottoms')">
+                <div class="category-circle">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 4h12v4h-2l-2 12h-4L8 8H6V4z"/>
+                    </svg>
+                </div>
+                <span class="category-name">Bottoms</span>
+            </a>
+            <a href="#dresses" class="category-item fade-in" onclick="selectCategory('dresses')">
+                <div class="category-circle">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2l2 4h3l-2 4 2 10H9l2-10-2-4h3l2-4z"/>
+                    </svg>
+                </div>
+                <span class="category-name">Dresses</span>
+            </a>
+            <a href="#outerwear" class="category-item fade-in" onclick="selectCategory('outerwear')">
+                <div class="category-circle">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M4 10h16v10H4V10zm2-4h12l2 4H4l2-4z"/>
+                    </svg>
+                </div>
+                <span class="category-name">Outerwear</span>
+            </a>
+            <a href="#shoes" class="category-item fade-in" onclick="selectCategory('shoes')">
+                <div class="category-circle">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 18h18v2H3v-2zm1-6h4l3-8 3 8h4"/>
+                    </svg>
+                </div>
+                <span class="category-name">Shoes</span>
+            </a>
+            <a href="#accessories" class="category-item fade-in" onclick="selectCategory('accessories')">
+                <div class="category-circle">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v4m0 12v4m10-10h-4M6 12H2"/>
+                    </svg>
+                </div>
+                <span class="category-name">Accessories</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Items / Marketing Gallery -->
+    <section class="gallery" id="gallery">
+        <h3 class="section-title fade-in">Fresh Arrivals</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in" onclick="viewItem('vintage-denim')">
+                <div class="item-image placeholder-1">
+                    <span class="item-label">Vintage Denim Jacket</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-price">R 165</span>
+                    <span class="item-condition">Excellent</span>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" onclick="viewItem('silk-blouse')">
+                <div class="item-image placeholder-2">
+                    <span class="item-label">Silk Blouse</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-price">R65</span>
+                    <span class="item-condition">Like New</span>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" onclick="viewItem('leather-boots')">
+                <div class="item-image placeholder-3">
+                    <span class="item-label">Leather Boots</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-price">R120</span>
+                    <span class="item-condition">Good</span>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" onclick="viewItem('wool-coat')">
+                <div class="item-image placeholder-4">
+                    <span class="item-label">Wool Coat</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-price">R250</span>
+                    <span class="item-condition">Excellent</span>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" onclick="viewItem('linen-trousers')">
+                <div class="item-image placeholder-5">
+                    <span class="item-label">Linen Trousers</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-price">R85</span>
+                    <span class="item-condition">Good</span>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" onclick="viewItem('cashmere-sweater')">
+                <div class="item-image placeholder-6">
+                    <span class="item-label">Cashmere Sweater</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-price">R132</span>
+                    <span class="item-condition">Like New</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h4>Pasttimes</h4>
+                <p>Sustainable fashion for conscious consumers. Every purchase extends the lifecycle of quality garments.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#how-it-works">How it Works</a>
+                <a href="#seller-guidelines">Seller Guidelines</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Pasttimes. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll to categories section
+        function scrollToShop() {
+            document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Category selection handler
+        function selectCategory(category) {
+            console.log('Selected category:', category);
+            // In a real implementation, this would filter items
+            // For mockup purposes, we'll just log it
+            alert('Navigating to ' + category + ' section...');
+        }
+
+        // Item view handler
+        function viewItem(itemId) {
+            console.log('Viewing item:', itemId);
+            // In a real implementation, this would open item details
+            // For mockup purposes, we'll just log it
+        }
+
+        // Login button handler
+        function showLogin() {
+            alert('Login modal would open here...');
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        const header = document.querySelector('.header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'var(--color-accent)';
+                header.style.backdropFilter = 'none';
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

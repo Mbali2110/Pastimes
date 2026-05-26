@@ -1,0 +1,31 @@
+1|Adidas Retro Track Jacket|140.00|images/adidas_track.jpg|2|Unbranded|NULL|Raymond Ncube|Active
+2|Black Leather Chelsea Boots|180.00|images/black_chelsea_boots.jpg|5|Unbranded|NULL|Joseph Moyo|Active
+3|Platform Suede Winter Boots|150.00|images/brown_loafers.jpg|5|Unbranded|NULL|Joseph Moyo|Active
+4|Basic Black Camisole Top|45.00|images/camisole_top.jpg|5|Unbranded|NULL|Sandra Dlamini|Active
+5|Carhartt Canvas Work Jacket|200.00|images/carhartt_jacket.jpg|4|Unbranded|NULL|Joseph Moyo|Active
+6|Dark Wash Wide Leg Denim|130.00|images/dark_jeans.jpg|5|Unbranded|NULL|Joseph Moyo|Active
+7|Washed Denim Cargo Mini Skirt|95.00|images/denim_mini_skirt.jpg|5|Unbranded|NULL|Sandra Dlamini|Active
+8|Dickies Vintage Work Jacket|190.00|images/dickies_jacket.jpg|3|Unbranded|NULL|Joseph Moyo|Active
+9|Floral Tie-Strap Mini Dress|95.00|images/floral_mini.jpg|4|Unbranded|NULL|Sandra Dlamini|Active
+10|Nike Air Force 1 Sneakers|250.00|images/nike_af1.jpg|4|Unbranded|NULL|Raymond Ncube|Active
+11|Nike Vintage Varsity Jacket|180.00|images/nike_varsity.jpg|4|Unbranded|NULL|Raymond Ncube|Active
+12|White Tiered Maxi Skirt|85.00|images/white_skirt.jpg|5|Unbranded|NULL|Sandra Dlamini|Active
+13|Classic White Crewneck T-Shirt|50.00|images/white_t-shirt.jpg|5|Unbranded|NULL|Raymond Ncube|Active
+14|Vintage Black Wide Leg Jeans|120.00|images/wide_jean.jpg|5|Unbranded|NULL|Joseph Moyo|Active
+15|Yellow Puff Sleeve Midi Dress|110.00|images/yellow_dress.jpg|3|Unbranded|NULL|Sandra Dlamini|Active
+16|Inter Milan Retro Jersey|450.00|images/inter_milan_jersey.jpg|2|Nike|Classic black and blue Inter Milan kit featuring the iconic Pirelli sponsor.|Raymond Ncube|Active
+17|AC Milan Retro Jersey|450.00|images/ac_milan_jersey.jpg|10|Adidas|Vintage AC Milan black away kit with red trim and Bwin sponsor.|Raymond Ncube|Active
+18|Vintage Grey Pullover Hoodie|350.00|images/adidas_grey_hoodie.jpg|8|Adidas|Classic 90s vintage grey Adidas pullover hoodie with large navy trefoil logo.|Raymond Ncube|Active
+19|Manchester United Retro Jersey|400.00|images/man_utd_jersey.jpg|3|Nike|Classic Manchester United black away kit featuring the AIG sponsor.|Raymond Ncube|Active
+20|Chunky Platform Mary Janes|250.00|images/white_platform_heels.jpg|12|Unbranded|White patent leather chunky platform heels with a Mary Jane strap.|Sandra Dlamini|Active
+21|Patent Leather Stiletto Pumps|1200.00|images/ysl_black_heels.jpg|1|Yves Saint Laurent|Authentic YSL black patent leather pointed-toe stiletto heels.|Sandra Dlamini|Active
+22|White Strappy Block Heels|220.00|images/lulus_strappy_heels.jpg|3|Lulus|Elegant white strappy sandals with a comfortable block heel and square toe.|Sandra Dlamini|Active
+23|Vintage Dark Academia Suit Set|550.00|images/vintage_dark_academia.jpg|1|Unbranded|Vintage-inspired black waistcoat and wide-leg trouser suit set, perfect for layering.|Joseph Moyo|Active
+24|Classic Black Wide-Leg Trousers|250.00|images/wide_leg_trousers.png|3|Unbranded|Essential black high-waisted wide-leg trousers for a sleek office or evening look.|Sandra Dlamini|Active
+25|Formal Black Tuxedo Jacket|850.00|images/black_tux_jacket.jpg|2|Unbranded|Classic black tuxedo blazer with a sharp lapel, perfect for formal events.|Joseph Moyo|Active
+26|Pinstripe Tailored Waistcoat|650.00|images/waistcoat.jpg|1|Marc Jacobs|Designer dark grey pinstripe waistcoat by Marc Jacobs with a tailored fit.|Joseph Moyo|Active
+27|Black Suede Platform Boots|450.00|images/suede_platform_boots.jpg|2|Unbranded|Black suede platform ankle boots with a chunky high heel and zipper closure.|Joseph Moyo|Active
+28|Pinstripe Two-Piece Suit Set|600.00|images/two-piece_suit.jpg|4|Unbranded|Matching black pinstripe set featuring a button-up vest with gold details and wide-leg trousers.|Joseph Moyo|Active
+29|Grey Acid Wash Cargo Pants|450.00|images/gray_denim_cargo.jpg|3|Archivegama|Heavyweight grey acid wash denim cargo pants featuring multiple zippered utility pockets and strap details.|Joseph Moyo|Active
+30|Classic 6-Inch Premium Boots|1800.00|images/timbs.png|2|Timberland|Authentic wheat nubuck leather Timberland 6-inch premium waterproof boots.|Joseph Moyo|Active
+31|Fort Black Safety Boots|550.00|images/industrial_boots.jpg|15|Fort|Durable black leather industrial safety boots with reinforced toe and heavy-tread sole.|Joseph Moyo|Active

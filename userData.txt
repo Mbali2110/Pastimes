@@ -1,0 +1,7 @@
+Jabulani Ndlovu,jndlovu@gmail.com,jndlovu,3f5ef294b83d498a374e6de6d4a7e68a,12 Victoria Road Johannesburg,Verified,buyer
+Raymond Ncube,rncube@gmail.com,rncube,5d26ce835016e81364e22db3a933f92b,21 Verona Street Rosettenville,Verified,seller
+Ryan Smith,ryansmith@gmail.com,ryansmith,233bc2bcef09bfea506142b9dd96fc48,32 Stellenbosch avenue,Verified,buyer
+Sandra Dlamini,sandradlmn@gmail.com,sandradlmn,8297175f24b7a6012309cbbef74a7831,43 Tsotsi street,Verified,seller
+Owen White,owhite@gmail.com,owhite,4a4b8f12fda4281b2a60be6c9be4358c,52 Blue Valley Avenue,Pending,buyer
+Admin,admin@pastimes.co.za,admin@pastimes.co.za,0192023a7bbd73250516f069df18b500,911 Daffodil Dr Ngqeleni,Verified,admin
+Joseph Moyo,jmoyo@gmail.com,jmoyo,7a44bf4a02201ce285e5e29dc7d1cd9f,101 Developer Road, Johannesburg,Verified,seller
